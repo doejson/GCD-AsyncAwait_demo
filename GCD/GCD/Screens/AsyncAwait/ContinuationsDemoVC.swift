@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class ContinuationsDemoVC: UIViewController {
+final class ContinuationsDemoVC: LocalizedViewController {
 
     private let statusLabel = UILabel()
     private let loadButton = UIButton(type: .system)
@@ -13,14 +13,14 @@ final class ContinuationsDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Continuations"
+        title = L10n.t("screen.continuations.title")
         view.backgroundColor = .systemBackground
 
-        statusLabel.text = "Legacy API → async через withCheckedContinuation"
+        statusLabel.text = L10n.t("screen.continuations.status")
         statusLabel.numberOfLines = 0
         statusLabel.textAlignment = .center
 
-        loadButton.setTitle("Legacy API → async", for: .normal)
+        loadButton.setTitle(L10n.t("screen.continuations.loadButton"), for: .normal)
         loadButton.addTarget(self, action: #selector(loadWithContinuation), for: .touchUpInside)
 
         logView.heightAnchor.constraint(equalToConstant: 150).isActive = true
@@ -41,11 +41,11 @@ final class ContinuationsDemoVC: UIViewController {
     @objc private func loadWithContinuation() {
         loadButton.isEnabled = false
         logView.clear()
-        logView.append("Вызов legacy API (callback-based)...")
+        logView.append(L10n.t("screen.continuations.log.callLegacy"))
 
         Task { @MainActor in
             let result = await fetchWithLegacyAPI()
-            logView.append("Результат: \(result)")
+            logView.append(L10n.f("screen.continuations.log.result", result))
             loadButton.isEnabled = true
         }
     }
@@ -60,7 +60,7 @@ final class ContinuationsDemoVC: UIViewController {
 
     private func legacyFetchData(completion: @escaping (String) -> Void) {
         DispatchQueue.global().asyncAfter(deadline: .now() + 1.5) {
-            completion("Данные из legacy API")
+            completion(L10n.t("screen.continuations.legacyData"))
         }
     }
 }

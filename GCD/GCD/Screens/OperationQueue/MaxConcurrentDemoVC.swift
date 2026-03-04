@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class MaxConcurrentDemoVC: UIViewController {
+final class MaxConcurrentDemoVC: LocalizedViewController {
 
     private let progressView = DemoProgressView()
     private let slider = UISlider()
@@ -15,7 +15,7 @@ final class MaxConcurrentDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "maxConcurrentOperationCount"
+        title = L10n.t("screen.maxConcurrent.title")
         view.backgroundColor = .systemBackground
 
         progressView.taskCount = 12
@@ -26,11 +26,11 @@ final class MaxConcurrentDemoVC: UIViewController {
         slider.isContinuous = true
         slider.addTarget(self, action: #selector(sliderChanged), for: .valueChanged)
 
-        sliderLabel.text = "maxConcurrent: 2"
-        runButton.setTitle("Запустить 12 операций", for: .normal)
+        sliderLabel.text = L10n.f("screen.maxConcurrent.label", 2)
+        runButton.setTitle(L10n.t("screen.maxConcurrent.runButton"), for: .normal)
         runButton.addTarget(self, action: #selector(runOperations), for: .touchUpInside)
 
-        activeLabel.text = "В работе: 0"
+        activeLabel.text = L10n.f("screen.maxConcurrent.activeCount", 0)
         activeLabel.font = .monospacedSystemFont(ofSize: 14, weight: .medium)
 
         let sliderStack = UIStackView(arrangedSubviews: [sliderLabel, slider])
@@ -52,7 +52,7 @@ final class MaxConcurrentDemoVC: UIViewController {
 
     @objc private func sliderChanged() {
         let value = Int(slider.value)
-        sliderLabel.text = "maxConcurrent: \(value)"
+        sliderLabel.text = L10n.f("screen.maxConcurrent.label", value)
     }
 
     @objc private func runOperations() {
@@ -74,8 +74,8 @@ final class MaxConcurrentDemoVC: UIViewController {
                 lock.unlock()
 
                 DispatchQueue.main.async {
-                    self?.activeLabel.text = "В работе: \(current)"
-                    self?.progressView.updateTask(id: i, progress: 0.5, status: "running")
+                    self?.activeLabel.text = L10n.f("screen.maxConcurrent.activeCount", current)
+                    self?.progressView.updateTask(id: i, progress: 0.5, status: L10n.t("status.running"))
                 }
 
                 Thread.sleep(forTimeInterval: Double.random(in: 0.3...0.6))
@@ -86,8 +86,8 @@ final class MaxConcurrentDemoVC: UIViewController {
                 lock.unlock()
 
                 DispatchQueue.main.async {
-                    self?.activeLabel.text = "В работе: \(after)"
-                    self?.progressView.updateTask(id: i, progress: 1, status: "done")
+                    self?.activeLabel.text = L10n.f("screen.maxConcurrent.activeCount", after)
+                    self?.progressView.updateTask(id: i, progress: 1, status: L10n.t("status.done"))
                 }
             }
             queue.addOperation(op)
@@ -96,7 +96,7 @@ final class MaxConcurrentDemoVC: UIViewController {
         queue.addBarrierBlock {
             DispatchQueue.main.async { [weak self] in
                 self?.runButton.isEnabled = true
-                self?.activeLabel.text = "В работе: 0"
+                self?.activeLabel.text = L10n.f("screen.maxConcurrent.activeCount", 0)
             }
         }
     }

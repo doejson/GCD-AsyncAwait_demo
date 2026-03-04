@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class SerialConcurrentDemoVC: UIViewController {
+final class SerialConcurrentDemoVC: LocalizedViewController {
 
     private let progressView = DemoProgressView()
     private let serialButton = UIButton(type: .system)
@@ -14,15 +14,15 @@ final class SerialConcurrentDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Serial vs Concurrent"
+        title = L10n.t("screen.serialConcurrent.title")
         view.backgroundColor = .systemBackground
 
         progressView.taskCount = 5
 
-        serialButton.setTitle("Serial Queue", for: .normal)
+        serialButton.setTitle(L10n.t("screen.serialConcurrent.serialButton"), for: .normal)
         serialButton.addTarget(self, action: #selector(runSerial), for: .touchUpInside)
 
-        concurrentButton.setTitle("Concurrent Queue", for: .normal)
+        concurrentButton.setTitle(L10n.t("screen.serialConcurrent.concurrentButton"), for: .normal)
         concurrentButton.addTarget(self, action: #selector(runConcurrent), for: .touchUpInside)
 
         let buttonsStack = UIStackView(arrangedSubviews: [serialButton, concurrentButton])
@@ -58,7 +58,7 @@ final class SerialConcurrentDemoVC: UIViewController {
     @objc private func runSerial() {
         progressView.reset()
         logView.clear()
-        logView.append("Serial: задачи выполняются строго по порядку")
+        logView.append(L10n.t("screen.serialConcurrent.log.serialStart"))
         serialButton.isEnabled = false
         concurrentButton.isEnabled = false
 
@@ -74,14 +74,14 @@ final class SerialConcurrentDemoVC: UIViewController {
         group.notify(queue: .main) { [weak self] in
             self?.serialButton.isEnabled = true
             self?.concurrentButton.isEnabled = true
-            self?.logView.append("Все задачи завершены")
+            self?.logView.append(L10n.t("common.allTasksCompleted"))
         }
     }
 
     @objc private func runConcurrent() {
         progressView.reset()
         logView.clear()
-        logView.append("Concurrent: задачи переплетаются")
+        logView.append(L10n.t("screen.serialConcurrent.log.concurrentStart"))
         serialButton.isEnabled = false
         concurrentButton.isEnabled = false
 
@@ -98,17 +98,17 @@ final class SerialConcurrentDemoVC: UIViewController {
         group.notify(queue: .main) { [weak self] in
             self?.serialButton.isEnabled = true
             self?.concurrentButton.isEnabled = true
-            self?.logView.append("Все задачи завершены")
+            self?.logView.append(L10n.t("common.allTasksCompleted"))
         }
     }
 
     private func runTask(id: Int, delay: Double) {
         DispatchQueue.main.async { [weak self] in
-            self?.progressView.updateTask(id: id, progress: 0.2, status: "running")
+            self?.progressView.updateTask(id: id, progress: 0.2, status: L10n.t("status.running"))
         }
         Thread.sleep(forTimeInterval: delay)
         DispatchQueue.main.async { [weak self] in
-            self?.progressView.updateTask(id: id, progress: 1, status: "done")
+            self?.progressView.updateTask(id: id, progress: 1, status: L10n.t("status.done"))
         }
     }
 }

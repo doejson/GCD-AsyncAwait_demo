@@ -1,0 +1,151 @@
+"menu.screenTitle" = "Многопоточность в Swift";
+"menu.section.gcd" = "GCD";
+"menu.section.operationQueue" = "OperationQueue";
+"menu.section.asyncAwait" = "Async/Await";
+
+"menu.gcd.serialConcurrent.title" = "Serial vs Concurrent";
+"menu.gcd.serialConcurrent.subtitle" = "Порядок выполнения в serial и concurrent очередях";
+"menu.gcd.syncAsync.title" = "sync vs async";
+"menu.gcd.syncAsync.subtitle" = "Блокировка UI при sync, отзывчивость при async";
+"menu.gcd.dispatchGroup.title" = "DispatchGroup";
+"menu.gcd.dispatchGroup.subtitle" = "Ожидание завершения нескольких асинхронных задач";
+"menu.gcd.semaphore.title" = "DispatchSemaphore";
+"menu.gcd.semaphore.subtitle" = "Ограничение количества параллельных задач";
+"menu.gcd.workItemCancel.title" = "WorkItem + Cancel";
+"menu.gcd.workItemCancel.subtitle" = "Кооперативная отмена через DispatchWorkItem";
+"menu.gcd.barrierCache.title" = "Barrier Cache";
+"menu.gcd.barrierCache.subtitle" = "Потокобезопасная запись через barrier в concurrent queue";
+
+"menu.operation.dependencies.title" = "Dependencies Pipeline";
+"menu.operation.dependencies.subtitle" = "Download -> Decode -> Persist -> Update UI";
+"menu.operation.maxConcurrent.title" = "maxConcurrentOperationCount";
+"menu.operation.maxConcurrent.subtitle" = "Ограничение параллельных операций";
+"menu.operation.cancel.title" = "Operation Cancel";
+"menu.operation.cancel.subtitle" = "Массовая отмена операций";
+
+"menu.async.taskAwait.title" = "Task + await";
+"menu.async.taskAwait.subtitle" = "Асинхронная загрузка без блокировки UI";
+"menu.async.taskGroup.title" = "TaskGroup";
+"menu.async.taskGroup.subtitle" = "Параллельная загрузка нескольких задач";
+"menu.async.actors.title" = "Actors";
+"menu.async.actors.subtitle" = "Изоляция состояния через actor";
+"menu.async.continuations.title" = "Continuations";
+"menu.async.continuations.subtitle" = "Мост из callback API в async";
+
+"common.taskStatus" = "Задача %d: %@";
+"common.allTasksCompleted" = "Все задачи завершены";
+"common.cancel" = "Отмена";
+"common.languageSwitcher.button" = "🌐 %@";
+"common.languageSwitcher.title" = "Язык приложения";
+"common.languageSwitcher.accessibility" = "Сменить язык. Текущий: %@";
+
+"languagePicker.title" = "Выберите язык";
+"languagePicker.header" = "Язык";
+
+"status.waiting" = "ожидание";
+"status.running" = "выполняется";
+"status.done" = "готово";
+"status.loading" = "загрузка";
+"status.failed" = "ошибка";
+"status.cancelled" = "отменено";
+
+"screen.serialConcurrent.title" = "Serial vs Concurrent";
+"screen.serialConcurrent.serialButton" = "Serial Queue";
+"screen.serialConcurrent.concurrentButton" = "Concurrent Queue";
+"screen.serialConcurrent.log.serialStart" = "Serial: задачи выполняются строго по порядку";
+"screen.serialConcurrent.log.concurrentStart" = "Concurrent: задачи переплетаются";
+
+"screen.syncAsync.title" = "sync vs async";
+"screen.syncAsync.status.idle" = "UI responsive: -";
+"screen.syncAsync.status.blocked" = "UI responsive: NO (заблокирован)";
+"screen.syncAsync.status.ready" = "UI responsive: YES";
+"screen.syncAsync.status.done" = "Готово! UI responsive: YES";
+"screen.syncAsync.syncButton" = "sync (блокирует UI)";
+"screen.syncAsync.asyncButton" = "async (UI отзывчив)";
+"screen.syncAsync.deadlockButton" = "Deadlock (sync на main)";
+"screen.syncAsync.content" = "Скролльте вниз во время демо.\n\nПри sync: UI заблокирован - скролл не работает 2-3 секунды.\n\nПри async: UI отзывчив - можно скроллить пока идет загрузка.\n\nСтрока 5. Еще текст для прокрутки.\nСтрока 6. Продолжаем.\nСтрока 7. Длинный контент.\nСтрока 8. Чтобы скролл был заметен.";
+"screen.syncAsync.deadlockAlert.title" = "Внимание";
+"screen.syncAsync.deadlockAlert.message" = "Приложение зависнет. DispatchQueue.main.sync из main thread вызывает deadlock. Перезапустите приложение после демо.";
+"screen.syncAsync.deadlockAlert.run" = "Запустить deadlock";
+"screen.syncAsync.deadlockAlert.unreachable" = "Сюда не дойдем";
+
+"screen.dispatchGroup.title" = "DispatchGroup";
+"screen.dispatchGroup.loadButton" = "Загрузить 4 изображения";
+"screen.dispatchGroup.status.idle" = "Нажмите для загрузки";
+"screen.dispatchGroup.status.loading" = "Загрузка...";
+"screen.dispatchGroup.status.done" = "Все загружены!";
+
+"screen.semaphore.title" = "DispatchSemaphore";
+"screen.semaphore.maxConcurrent" = "Max concurrent: %d";
+"screen.semaphore.runButton" = "Запустить 8 задач";
+"screen.semaphore.activeCount" = "Активных: %d";
+
+"screen.workItemCancel.title" = "WorkItem + Cancel";
+"screen.workItemCancel.status.idle" = "Нажмите Запустить";
+"screen.workItemCancel.status.running" = "Выполняется...";
+"screen.workItemCancel.status.done" = "Завершено";
+"screen.workItemCancel.status.cancelledAt" = "Отменено на %d%%";
+"screen.workItemCancel.startButton" = "Запустить";
+"screen.workItemCancel.cancelButton" = "Отменить";
+
+"screen.barrierCache.title" = "Barrier Cache";
+"screen.barrierCache.readButton" = "Читать (1 раз)";
+"screen.barrierCache.writeButton" = "Писать";
+"screen.barrierCache.concurrentReadButton" = "Много читателей параллельно";
+"screen.barrierCache.log.read" = "Read: %@ = %@";
+"screen.barrierCache.log.write" = "Write: key = %@ (barrier - эксклюзивно)";
+"screen.barrierCache.log.concurrentStart" = "Запуск 5 параллельных чтений...";
+"screen.barrierCache.log.readNumbered" = "Read %d: %@";
+
+"screen.dependencies.title" = "Dependencies Pipeline";
+"screen.dependencies.runButton" = "Запустить pipeline";
+"screen.dependencies.step.download" = "Download";
+"screen.dependencies.step.decode" = "Decode";
+"screen.dependencies.step.persist" = "Persist";
+"screen.dependencies.step.updateUI" = "Update UI";
+"screen.dependencies.step.status" = "%@: %@";
+
+"screen.maxConcurrent.title" = "maxConcurrentOperationCount";
+"screen.maxConcurrent.label" = "maxConcurrent: %d";
+"screen.maxConcurrent.runButton" = "Запустить 12 операций";
+"screen.maxConcurrent.activeCount" = "В работе: %d";
+
+"screen.operationCancel.title" = "Operation Cancel";
+"screen.operationCancel.runButton" = "Запустить 10 операций";
+"screen.operationCancel.cancelButton" = "Отменить все";
+"screen.operationCancel.status.idle" = "Нажмите для запуска";
+"screen.operationCancel.status.running" = "Выполняются...";
+"screen.operationCancel.status.finished" = "Завершено или отменено";
+"screen.operationCancel.status.cancelSent" = "Отмена отправлена...";
+
+"screen.taskAwait.title" = "Task + await";
+"screen.taskAwait.explanation" = "Task { } - запуск async работы.\nawait - точка приостановки, поток не блокируется.\nПроверка: скролльте во время загрузки.";
+"screen.taskAwait.status.idle" = "Нажмите «Загрузить»";
+"screen.taskAwait.status.loading" = "Загрузка... (скролльте - UI отзывчив)";
+"screen.taskAwait.status.done" = "Готово! await приостанавливал, не блокировал";
+"screen.taskAwait.step.idle" = "-";
+"screen.taskAwait.step.progress" = "Шаг %d/10";
+"screen.taskAwait.step.progressWithAwait" = "Шаг %d/10 - await Task.sleep(0.3 сек)";
+"screen.taskAwait.step.done" = "Готово";
+"screen.taskAwait.loadButton" = "Загрузить данные (3 сек)";
+"screen.taskAwait.scrollHint" = "Скролльте сюда вниз. Пока идет загрузка, UI должен оставаться отзывчивым. Строка 2. Строка 3. Строка 4. Строка 5. Строка 6.";
+
+"screen.taskGroup.title" = "TaskGroup";
+"screen.taskGroup.loadButton" = "Параллельная загрузка 5 URL";
+"screen.taskGroup.status.idle" = "Нажмите для загрузки";
+"screen.taskGroup.status.loading" = "Загрузка параллельно...";
+"screen.taskGroup.status.done" = "Все загружены!";
+
+"screen.actors.title" = "Actors";
+"screen.actors.value" = "Значение: %d";
+"screen.actors.incrementButton" = "Increment";
+"screen.actors.readButton" = "Read";
+"screen.actors.log.increment" = "Increment -> %d";
+"screen.actors.log.read" = "Read -> %d";
+
+"screen.continuations.title" = "Continuations";
+"screen.continuations.status" = "Legacy API -> async через withCheckedContinuation";
+"screen.continuations.loadButton" = "Legacy API -> async";
+"screen.continuations.log.callLegacy" = "Вызов legacy API (callback-based)...";
+"screen.continuations.log.result" = "Результат: %@";
+"screen.continuations.legacyData" = "Данные из legacy API";

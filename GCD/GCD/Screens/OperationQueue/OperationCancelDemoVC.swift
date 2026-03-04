@@ -5,7 +5,7 @@
 
 import UIKit
 
-private final class CancellableOperation: Operation {
+private final class CancellableOperation: Operation, @unchecked Sendable {
     let taskId: Int
     weak var progressView: DemoProgressView?
 
@@ -18,7 +18,7 @@ private final class CancellableOperation: Operation {
         for step in 1...20 {
             if isCancelled {
                 DispatchQueue.main.async { [weak self] in
-                    self?.progressView?.setTaskStatus(id: self?.taskId ?? 0, status: "cancelled")
+                    self?.progressView?.setTaskStatus(id: self?.taskId ?? 0, status: L10n.t("status.cancelled"))
                 }
                 return
             }
@@ -31,12 +31,12 @@ private final class CancellableOperation: Operation {
         }
         DispatchQueue.main.async { [weak self] in
             guard let self = self else { return }
-            self.progressView?.updateTask(id: self.taskId, progress: 1, status: "done")
+            self.progressView?.updateTask(id: self.taskId, progress: 1, status: L10n.t("status.done"))
         }
     }
 }
 
-final class OperationCancelDemoVC: UIViewController {
+final class OperationCancelDemoVC: LocalizedViewController {
 
     private let progressView = DemoProgressView()
     private let runButton = UIButton(type: .system)
@@ -48,19 +48,19 @@ final class OperationCancelDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Operation Cancel"
+        title = L10n.t("screen.operationCancel.title")
         view.backgroundColor = .systemBackground
 
         progressView.taskCount = 10
 
-        runButton.setTitle("Запустить 10 операций", for: .normal)
+        runButton.setTitle(L10n.t("screen.operationCancel.runButton"), for: .normal)
         runButton.addTarget(self, action: #selector(startOperations), for: .touchUpInside)
 
-        cancelButton.setTitle("Отменить все", for: .normal)
+        cancelButton.setTitle(L10n.t("screen.operationCancel.cancelButton"), for: .normal)
         cancelButton.isEnabled = false
         cancelButton.addTarget(self, action: #selector(cancelAll), for: .touchUpInside)
 
-        statusLabel.text = "Нажмите для запуска"
+        statusLabel.text = L10n.t("screen.operationCancel.status.idle")
         statusLabel.textAlignment = .center
 
         let buttonsStack = UIStackView(arrangedSubviews: [runButton, cancelButton])
@@ -85,7 +85,7 @@ final class OperationCancelDemoVC: UIViewController {
         progressView.reset()
         runButton.isEnabled = false
         cancelButton.isEnabled = true
-        statusLabel.text = "Выполняются..."
+        statusLabel.text = L10n.t("screen.operationCancel.status.running")
 
         let group = DispatchGroup()
         operations = (0..<10).map { i in
@@ -99,12 +99,12 @@ final class OperationCancelDemoVC: UIViewController {
         group.notify(queue: .main) { [weak self] in
             self?.runButton.isEnabled = true
             self?.cancelButton.isEnabled = false
-            self?.statusLabel.text = "Завершено или отменено"
+            self?.statusLabel.text = L10n.t("screen.operationCancel.status.finished")
         }
     }
 
     @objc private func cancelAll() {
         operations.forEach { $0.cancel() }
-        statusLabel.text = "Отмена отправлена..."
+        statusLabel.text = L10n.t("screen.operationCancel.status.cancelSent")
     }
 }

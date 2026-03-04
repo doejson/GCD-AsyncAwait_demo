@@ -6,38 +6,38 @@
 import UIKit
 
 struct MenuItem {
-    let title: String
-    let subtitle: String
+    let titleKey: String
+    let subtitleKey: String
     let vcType: UIViewController.Type
 }
 
-final class MainMenuViewController: UITableViewController {
+final class MainMenuViewController: LocalizedTableViewController {
 
-    private let sections: [(title: String, items: [MenuItem])] = [
-        ("GCD", [
-            MenuItem(title: "Serial vs Concurrent", subtitle: "Порядок выполнения задач в serial и concurrent очередях", vcType: SerialConcurrentDemoVC.self),
-            MenuItem(title: "sync vs async", subtitle: "Блокировка UI при sync, отзывчивость при async", vcType: SyncAsyncDemoVC.self),
-            MenuItem(title: "DispatchGroup", subtitle: "Ожидание завершения нескольких асинхронных задач", vcType: DispatchGroupDemoVC.self),
-            MenuItem(title: "DispatchSemaphore", subtitle: "Ограничение количества параллельных задач", vcType: SemaphoreDemoVC.self),
-            MenuItem(title: "WorkItem + Cancel", subtitle: "Кооперативная отмена через DispatchWorkItem", vcType: WorkItemCancelDemoVC.self),
-            MenuItem(title: "Barrier Cache", subtitle: "Thread-safe запись через barrier в concurrent queue", vcType: BarrierCacheDemoVC.self)
+    private let sections: [(titleKey: String, items: [MenuItem])] = [
+        ("menu.section.gcd", [
+            MenuItem(titleKey: "menu.gcd.serialConcurrent.title", subtitleKey: "menu.gcd.serialConcurrent.subtitle", vcType: SerialConcurrentDemoVC.self),
+            MenuItem(titleKey: "menu.gcd.syncAsync.title", subtitleKey: "menu.gcd.syncAsync.subtitle", vcType: SyncAsyncDemoVC.self),
+            MenuItem(titleKey: "menu.gcd.dispatchGroup.title", subtitleKey: "menu.gcd.dispatchGroup.subtitle", vcType: DispatchGroupDemoVC.self),
+            MenuItem(titleKey: "menu.gcd.semaphore.title", subtitleKey: "menu.gcd.semaphore.subtitle", vcType: SemaphoreDemoVC.self),
+            MenuItem(titleKey: "menu.gcd.workItemCancel.title", subtitleKey: "menu.gcd.workItemCancel.subtitle", vcType: WorkItemCancelDemoVC.self),
+            MenuItem(titleKey: "menu.gcd.barrierCache.title", subtitleKey: "menu.gcd.barrierCache.subtitle", vcType: BarrierCacheDemoVC.self)
         ]),
-        ("OperationQueue", [
-            MenuItem(title: "Dependencies Pipeline", subtitle: "Download → Decode → Persist → Update UI", vcType: DependenciesDemoVC.self),
-            MenuItem(title: "maxConcurrentOperationCount", subtitle: "Ограничение параллельных операций", vcType: MaxConcurrentDemoVC.self),
-            MenuItem(title: "Operation Cancel", subtitle: "Массовая отмена операций", vcType: OperationCancelDemoVC.self)
+        ("menu.section.operationQueue", [
+            MenuItem(titleKey: "menu.operation.dependencies.title", subtitleKey: "menu.operation.dependencies.subtitle", vcType: DependenciesDemoVC.self),
+            MenuItem(titleKey: "menu.operation.maxConcurrent.title", subtitleKey: "menu.operation.maxConcurrent.subtitle", vcType: MaxConcurrentDemoVC.self),
+            MenuItem(titleKey: "menu.operation.cancel.title", subtitleKey: "menu.operation.cancel.subtitle", vcType: OperationCancelDemoVC.self)
         ]),
-        ("Async/Await", [
-            MenuItem(title: "Task + await", subtitle: "Асинхронная загрузка без блокировки UI", vcType: TaskAwaitDemoVC.self),
-            MenuItem(title: "TaskGroup", subtitle: "Параллельная загрузка нескольких задач", vcType: TaskGroupDemoVC.self),
-            MenuItem(title: "Actors", subtitle: "Изоляция состояния через actor", vcType: ActorsDemoVC.self),
-            MenuItem(title: "Continuations", subtitle: "Мост из callback API в async", vcType: ContinuationsDemoVC.self)
+        ("menu.section.asyncAwait", [
+            MenuItem(titleKey: "menu.async.taskAwait.title", subtitleKey: "menu.async.taskAwait.subtitle", vcType: TaskAwaitDemoVC.self),
+            MenuItem(titleKey: "menu.async.taskGroup.title", subtitleKey: "menu.async.taskGroup.subtitle", vcType: TaskGroupDemoVC.self),
+            MenuItem(titleKey: "menu.async.actors.title", subtitleKey: "menu.async.actors.subtitle", vcType: ActorsDemoVC.self),
+            MenuItem(titleKey: "menu.async.continuations.title", subtitleKey: "menu.async.continuations.subtitle", vcType: ContinuationsDemoVC.self)
         ])
     ]
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Concurrency Demo"
+        title = L10n.t("menu.screenTitle")
         tableView.register(UITableViewCell.self, forCellReuseIdentifier: "Cell")
     }
 
@@ -50,15 +50,15 @@ final class MainMenuViewController: UITableViewController {
     }
 
     override func tableView(_ tableView: UITableView, titleForHeaderInSection section: Int) -> String? {
-        sections[section].title
+        L10n.t(sections[section].titleKey)
     }
 
     override func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
         let cell = tableView.dequeueReusableCell(withIdentifier: "Cell", for: indexPath)
         let item = sections[indexPath.section].items[indexPath.row]
         var config = cell.defaultContentConfiguration()
-        config.text = item.title
-        config.secondaryText = item.subtitle
+        config.text = L10n.t(item.titleKey)
+        config.secondaryText = L10n.t(item.subtitleKey)
         config.secondaryTextProperties.numberOfLines = 2
         cell.contentConfiguration = config
         cell.accessoryType = .disclosureIndicator

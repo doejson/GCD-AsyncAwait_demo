@@ -47,7 +47,7 @@ final class DemoProgressView: UIView {
 
         for i in 0..<count {
             let label = UILabel()
-            label.text = "Task \(i + 1): waiting"
+            label.text = L10n.f("common.taskStatus", i + 1, L10n.t("status.waiting"))
             label.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
 
             let progress = UIProgressView(progressViewStyle: .default)
@@ -68,7 +68,7 @@ final class DemoProgressView: UIView {
         DispatchQueue.main.async {
             self.progressViews[id].progress = progress
             if let status = status {
-                self.labels[id].text = "Task \(id + 1): \(status)"
+                self.labels[id].text = L10n.f("common.taskStatus", id + 1, status)
             }
         }
     }
@@ -76,14 +76,14 @@ final class DemoProgressView: UIView {
     func setTaskStatus(id: Int, status: String) {
         guard id >= 0, id < labels.count else { return }
         DispatchQueue.main.async {
-            self.labels[id].text = "Task \(id + 1): \(status)"
+            self.labels[id].text = L10n.f("common.taskStatus", id + 1, status)
         }
     }
 
     func reset() {
         for i in 0..<progressViews.count {
             progressViews[i].progress = 0
-            labels[i].text = "Task \(i + 1): waiting"
+            labels[i].text = L10n.f("common.taskStatus", i + 1, L10n.t("status.waiting"))
         }
     }
 }

@@ -8,6 +8,7 @@
 import UIKit
 
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+    static weak var shared: SceneDelegate?
 
     var window: UIWindow?
 
@@ -15,9 +16,34 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options connectionOptions: UIScene.ConnectionOptions) {
         guard let windowScene = scene as? UIWindowScene else { return }
         let window = UIWindow(windowScene: windowScene)
-        window.rootViewController = UINavigationController(rootViewController: MainMenuViewController())
+        window.rootViewController = makeInitialRootViewController()
         window.makeKeyAndVisible()
         self.window = window
+        SceneDelegate.shared = self
+    }
+
+    func showMainMenu(animated: Bool) {
+        let root = UINavigationController(rootViewController: MainMenuViewController())
+        setRoot(root, animated: animated)
+    }
+
+    private func makeInitialRootViewController() -> UIViewController {
+        if LanguageManager.shared.hasSavedSelection {
+            return UINavigationController(rootViewController: MainMenuViewController())
+        }
+        return UINavigationController(rootViewController: LanguagePickerViewController(isInitialSelection: true))
+    }
+
+    private func setRoot(_ rootViewController: UIViewController, animated: Bool) {
+        guard let window else { return }
+        guard animated else {
+            window.rootViewController = rootViewController
+            return
+        }
+
+        UIView.transition(with: window, duration: 0.25, options: .transitionCrossDissolve) {
+            window.rootViewController = rootViewController
+        }
     }
 
     func sceneDidDisconnect(_ scene: UIScene) {

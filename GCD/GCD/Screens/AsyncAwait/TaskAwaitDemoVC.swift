@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class TaskAwaitDemoVC: UIViewController {
+final class TaskAwaitDemoVC: LocalizedViewController {
 
     private let explanationLabel = UILabel()
     private let statusLabel = UILabel()
@@ -17,25 +17,25 @@ final class TaskAwaitDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Task + await"
+        title = L10n.t("screen.taskAwait.title")
         view.backgroundColor = .systemBackground
 
-        explanationLabel.text = "Task { } — запуск async работы.\nawait — точка приостановки, поток не блокируется.\nПроверка: скролльте во время загрузки."
+        explanationLabel.text = L10n.t("screen.taskAwait.explanation")
         explanationLabel.numberOfLines = 0
         explanationLabel.font = .systemFont(ofSize: 13)
         explanationLabel.textColor = .secondaryLabel
 
-        statusLabel.text = "Нажмите «Загрузить»"
+        statusLabel.text = L10n.t("screen.taskAwait.status.idle")
         statusLabel.font = .monospacedSystemFont(ofSize: 14, weight: .medium)
 
-        stepLabel.text = "—"
+        stepLabel.text = L10n.t("screen.taskAwait.step.idle")
         stepLabel.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
         stepLabel.textColor = .secondaryLabel
 
-        loadButton.setTitle("Загрузить данные (3 сек)", for: .normal)
+        loadButton.setTitle(L10n.t("screen.taskAwait.loadButton"), for: .normal)
         loadButton.addTarget(self, action: #selector(loadData), for: .touchUpInside)
 
-        scrollContentLabel.text = "Скролльте сюда ↓ Пока идёт загрузка, UI должен оставаться отзывчивым. Строка 2. Строка 3. Строка 4. Строка 5. Строка 6."
+        scrollContentLabel.text = L10n.t("screen.taskAwait.scrollHint")
         scrollContentLabel.numberOfLines = 0
         scrollView.addSubview(scrollContentLabel)
         scrollView.backgroundColor = .secondarySystemBackground
@@ -72,17 +72,17 @@ final class TaskAwaitDemoVC: UIViewController {
     @objc private func loadData() {
         loadButton.isEnabled = false
         progressView.progress = 0
-        statusLabel.text = "Загрузка... (скролльте — UI отзывчив)"
-        stepLabel.text = "Шаг 0/10"
+        statusLabel.text = L10n.t("screen.taskAwait.status.loading")
+        stepLabel.text = L10n.f("screen.taskAwait.step.progress", 0)
 
         Task { @MainActor in
             for i in 1...10 {
-                stepLabel.text = "Шаг \(i)/10 — await Task.sleep(0.3 сек)"
+                stepLabel.text = L10n.f("screen.taskAwait.step.progressWithAwait", i)
                 try? await Task.sleep(nanoseconds: 300_000_000)
                 progressView.progress = Float(i) / 10
             }
-            stepLabel.text = "Готово"
-            statusLabel.text = "Готово! await приостанавливал, не блокировал"
+            stepLabel.text = L10n.t("screen.taskAwait.step.done")
+            statusLabel.text = L10n.t("screen.taskAwait.status.done")
             loadButton.isEnabled = true
         }
     }

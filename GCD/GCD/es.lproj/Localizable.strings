@@ -1,0 +1,151 @@
+"menu.screenTitle" = "Multihilo en Swift";
+"menu.section.gcd" = "GCD";
+"menu.section.operationQueue" = "OperationQueue";
+"menu.section.asyncAwait" = "Async/Await";
+
+"menu.gcd.serialConcurrent.title" = "Serial vs Concurrent";
+"menu.gcd.serialConcurrent.subtitle" = "Orden de ejecucion en colas serial y concurrente";
+"menu.gcd.syncAsync.title" = "sync vs async";
+"menu.gcd.syncAsync.subtitle" = "Bloqueo de UI con sync, respuesta con async";
+"menu.gcd.dispatchGroup.title" = "DispatchGroup";
+"menu.gcd.dispatchGroup.subtitle" = "Espera a que finalicen varias tareas asincronas";
+"menu.gcd.semaphore.title" = "DispatchSemaphore";
+"menu.gcd.semaphore.subtitle" = "Limita la cantidad de tareas paralelas";
+"menu.gcd.workItemCancel.title" = "WorkItem + Cancel";
+"menu.gcd.workItemCancel.subtitle" = "Cancelacion cooperativa con DispatchWorkItem";
+"menu.gcd.barrierCache.title" = "Barrier Cache";
+"menu.gcd.barrierCache.subtitle" = "Escritura segura con barrier en cola concurrente";
+
+"menu.operation.dependencies.title" = "Dependencies Pipeline";
+"menu.operation.dependencies.subtitle" = "Download -> Decode -> Persist -> Update UI";
+"menu.operation.maxConcurrent.title" = "maxConcurrentOperationCount";
+"menu.operation.maxConcurrent.subtitle" = "Limita operaciones concurrentes";
+"menu.operation.cancel.title" = "Operation Cancel";
+"menu.operation.cancel.subtitle" = "Cancelacion masiva de operaciones";
+
+"menu.async.taskAwait.title" = "Task + await";
+"menu.async.taskAwait.subtitle" = "Carga asincrona sin bloquear la UI";
+"menu.async.taskGroup.title" = "TaskGroup";
+"menu.async.taskGroup.subtitle" = "Carga paralela de varias tareas";
+"menu.async.actors.title" = "Actors";
+"menu.async.actors.subtitle" = "Aislamiento de estado con actor";
+"menu.async.continuations.title" = "Continuations";
+"menu.async.continuations.subtitle" = "Puente de API callback a async";
+
+"common.taskStatus" = "Tarea %d: %@";
+"common.allTasksCompleted" = "Todas las tareas completadas";
+"common.cancel" = "Cancelar";
+"common.languageSwitcher.button" = "🌐 %@";
+"common.languageSwitcher.title" = "Idioma de la app";
+"common.languageSwitcher.accessibility" = "Cambiar idioma. Actual: %@";
+
+"languagePicker.title" = "Selecciona idioma";
+"languagePicker.header" = "Idioma";
+
+"status.waiting" = "esperando";
+"status.running" = "ejecutando";
+"status.done" = "hecho";
+"status.loading" = "cargando";
+"status.failed" = "fallo";
+"status.cancelled" = "cancelado";
+
+"screen.serialConcurrent.title" = "Serial vs Concurrent";
+"screen.serialConcurrent.serialButton" = "Serial Queue";
+"screen.serialConcurrent.concurrentButton" = "Concurrent Queue";
+"screen.serialConcurrent.log.serialStart" = "Serial: las tareas se ejecutan estrictamente en orden";
+"screen.serialConcurrent.log.concurrentStart" = "Concurrent: las tareas se intercalan";
+
+"screen.syncAsync.title" = "sync vs async";
+"screen.syncAsync.status.idle" = "UI responsive: -";
+"screen.syncAsync.status.blocked" = "UI responsive: NO (bloqueada)";
+"screen.syncAsync.status.ready" = "UI responsive: YES";
+"screen.syncAsync.status.done" = "Listo! UI responsive: YES";
+"screen.syncAsync.syncButton" = "sync (bloquea UI)";
+"screen.syncAsync.asyncButton" = "async (UI responde)";
+"screen.syncAsync.deadlockButton" = "Deadlock (sync en main)";
+"screen.syncAsync.content" = "Desplazate hacia abajo durante la demo.\n\nCon sync: la UI se bloquea - no puedes desplazar por 2-3 segundos.\n\nCon async: la UI responde - puedes desplazar mientras carga.\n\nLinea 5. Mas texto para desplazar.\nLinea 6. Continuamos.\nLinea 7. Contenido largo.\nLinea 8. Para notar el desplazamiento.";
+"screen.syncAsync.deadlockAlert.title" = "Advertencia";
+"screen.syncAsync.deadlockAlert.message" = "La app se congelara. DispatchQueue.main.sync desde el hilo principal causa deadlock. Reinicia la app despues de la demo.";
+"screen.syncAsync.deadlockAlert.run" = "Ejecutar deadlock";
+"screen.syncAsync.deadlockAlert.unreachable" = "Esto nunca se ejecuta";
+
+"screen.dispatchGroup.title" = "DispatchGroup";
+"screen.dispatchGroup.loadButton" = "Cargar 4 imagenes";
+"screen.dispatchGroup.status.idle" = "Pulsa para cargar";
+"screen.dispatchGroup.status.loading" = "Cargando...";
+"screen.dispatchGroup.status.done" = "Todo cargado!";
+
+"screen.semaphore.title" = "DispatchSemaphore";
+"screen.semaphore.maxConcurrent" = "Max concurrent: %d";
+"screen.semaphore.runButton" = "Ejecutar 8 tareas";
+"screen.semaphore.activeCount" = "Activas: %d";
+
+"screen.workItemCancel.title" = "WorkItem + Cancel";
+"screen.workItemCancel.status.idle" = "Pulsa Iniciar";
+"screen.workItemCancel.status.running" = "Ejecutando...";
+"screen.workItemCancel.status.done" = "Completado";
+"screen.workItemCancel.status.cancelledAt" = "Cancelado en %d%%";
+"screen.workItemCancel.startButton" = "Iniciar";
+"screen.workItemCancel.cancelButton" = "Cancelar";
+
+"screen.barrierCache.title" = "Barrier Cache";
+"screen.barrierCache.readButton" = "Leer (una vez)";
+"screen.barrierCache.writeButton" = "Escribir";
+"screen.barrierCache.concurrentReadButton" = "Muchos lectores en paralelo";
+"screen.barrierCache.log.read" = "Read: %@ = %@";
+"screen.barrierCache.log.write" = "Write: key = %@ (barrier - exclusivo)";
+"screen.barrierCache.log.concurrentStart" = "Iniciando 5 lecturas en paralelo...";
+"screen.barrierCache.log.readNumbered" = "Read %d: %@";
+
+"screen.dependencies.title" = "Dependencies Pipeline";
+"screen.dependencies.runButton" = "Ejecutar pipeline";
+"screen.dependencies.step.download" = "Download";
+"screen.dependencies.step.decode" = "Decode";
+"screen.dependencies.step.persist" = "Persist";
+"screen.dependencies.step.updateUI" = "Update UI";
+"screen.dependencies.step.status" = "%@: %@";
+
+"screen.maxConcurrent.title" = "maxConcurrentOperationCount";
+"screen.maxConcurrent.label" = "maxConcurrent: %d";
+"screen.maxConcurrent.runButton" = "Ejecutar 12 operaciones";
+"screen.maxConcurrent.activeCount" = "En proceso: %d";
+
+"screen.operationCancel.title" = "Operation Cancel";
+"screen.operationCancel.runButton" = "Ejecutar 10 operaciones";
+"screen.operationCancel.cancelButton" = "Cancelar todas";
+"screen.operationCancel.status.idle" = "Pulsa para iniciar";
+"screen.operationCancel.status.running" = "Ejecutando...";
+"screen.operationCancel.status.finished" = "Completado o cancelado";
+"screen.operationCancel.status.cancelSent" = "Cancelacion enviada...";
+
+"screen.taskAwait.title" = "Task + await";
+"screen.taskAwait.explanation" = "Task { } inicia trabajo async.\nawait es un punto de suspension, el hilo no se bloquea.\nPrueba: desplaza mientras carga.";
+"screen.taskAwait.status.idle" = "Pulsa Cargar";
+"screen.taskAwait.status.loading" = "Cargando... (desplaza - la UI responde)";
+"screen.taskAwait.status.done" = "Listo! await suspendio sin bloquear";
+"screen.taskAwait.step.idle" = "-";
+"screen.taskAwait.step.progress" = "Paso %d/10";
+"screen.taskAwait.step.progressWithAwait" = "Paso %d/10 - await Task.sleep(0.3s)";
+"screen.taskAwait.step.done" = "Listo";
+"screen.taskAwait.loadButton" = "Cargar datos (3 seg)";
+"screen.taskAwait.scrollHint" = "Desplazate aqui hacia abajo. Mientras se carga, la UI debe mantenerse responsiva. Linea 2. Linea 3. Linea 4. Linea 5. Linea 6.";
+
+"screen.taskGroup.title" = "TaskGroup";
+"screen.taskGroup.loadButton" = "Carga paralela de 5 URL";
+"screen.taskGroup.status.idle" = "Pulsa para cargar";
+"screen.taskGroup.status.loading" = "Cargando en paralelo...";
+"screen.taskGroup.status.done" = "Todo cargado!";
+
+"screen.actors.title" = "Actors";
+"screen.actors.value" = "Valor: %d";
+"screen.actors.incrementButton" = "Increment";
+"screen.actors.readButton" = "Read";
+"screen.actors.log.increment" = "Increment -> %d";
+"screen.actors.log.read" = "Read -> %d";
+
+"screen.continuations.title" = "Continuations";
+"screen.continuations.status" = "Legacy API -> async con withCheckedContinuation";
+"screen.continuations.loadButton" = "Legacy API -> async";
+"screen.continuations.log.callLegacy" = "Llamando a legacy API (callback-based)...";
+"screen.continuations.log.result" = "Resultado: %@";
+"screen.continuations.legacyData" = "Datos de legacy API";

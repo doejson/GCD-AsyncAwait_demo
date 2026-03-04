@@ -17,7 +17,7 @@ private actor Counter {
     }
 }
 
-final class ActorsDemoVC: UIViewController {
+final class ActorsDemoVC: LocalizedViewController {
 
     private let valueLabel = UILabel()
     private let incrementButton = UIButton(type: .system)
@@ -28,17 +28,17 @@ final class ActorsDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Actors"
+        title = L10n.t("screen.actors.title")
         view.backgroundColor = .systemBackground
 
-        valueLabel.text = "Значение: 0"
+        valueLabel.text = L10n.f("screen.actors.value", 0)
         valueLabel.font = .monospacedSystemFont(ofSize: 24, weight: .bold)
         valueLabel.textAlignment = .center
 
-        incrementButton.setTitle("Increment", for: .normal)
+        incrementButton.setTitle(L10n.t("screen.actors.incrementButton"), for: .normal)
         incrementButton.addTarget(self, action: #selector(increment), for: .touchUpInside)
 
-        readButton.setTitle("Read", for: .normal)
+        readButton.setTitle(L10n.t("screen.actors.readButton"), for: .normal)
         readButton.addTarget(self, action: #selector(read), for: .touchUpInside)
 
         logView.heightAnchor.constraint(equalToConstant: 120).isActive = true
@@ -66,8 +66,8 @@ final class ActorsDemoVC: UIViewController {
             await counter.increment()
             let value = await counter.read()
             await MainActor.run {
-                valueLabel.text = "Значение: \(value)"
-                logView.append("Increment → \(value)")
+                valueLabel.text = L10n.f("screen.actors.value", value)
+                logView.append(L10n.f("screen.actors.log.increment", value))
             }
         }
     }
@@ -76,8 +76,8 @@ final class ActorsDemoVC: UIViewController {
         Task {
             let value = await counter.read()
             await MainActor.run {
-                valueLabel.text = "Значение: \(value)"
-                logView.append("Read → \(value)")
+                valueLabel.text = L10n.f("screen.actors.value", value)
+                logView.append(L10n.f("screen.actors.log.read", value))
             }
         }
     }

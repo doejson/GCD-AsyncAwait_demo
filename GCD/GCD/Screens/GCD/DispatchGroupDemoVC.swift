@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class DispatchGroupDemoVC: UIViewController {
+final class DispatchGroupDemoVC: LocalizedViewController {
 
     private let progressView = DemoProgressView()
     private let loadButton = UIButton(type: .system)
@@ -21,15 +21,15 @@ final class DispatchGroupDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "DispatchGroup"
+        title = L10n.t("screen.dispatchGroup.title")
         view.backgroundColor = .systemBackground
 
         progressView.taskCount = 4
 
-        loadButton.setTitle("Загрузить 4 изображения", for: .normal)
+        loadButton.setTitle(L10n.t("screen.dispatchGroup.loadButton"), for: .normal)
         loadButton.addTarget(self, action: #selector(loadImages), for: .touchUpInside)
 
-        statusLabel.text = "Нажмите для загрузки"
+        statusLabel.text = L10n.t("screen.dispatchGroup.status.idle")
         statusLabel.textAlignment = .center
 
         let imagesStack = UIStackView(arrangedSubviews: imageViews)
@@ -60,7 +60,7 @@ final class DispatchGroupDemoVC: UIViewController {
         progressView.reset()
         imageViews.forEach { $0.image = nil }
         loadButton.isEnabled = false
-        statusLabel.text = "Загрузка..."
+        statusLabel.text = L10n.t("screen.dispatchGroup.status.loading")
 
         let group = DispatchGroup()
         let queue = DispatchQueue.global(qos: .userInitiated)
@@ -76,18 +76,18 @@ final class DispatchGroupDemoVC: UIViewController {
 
         group.notify(queue: .main) { [weak self] in
             self?.loadButton.isEnabled = true
-            self?.statusLabel.text = "Все загружены!"
+            self?.statusLabel.text = L10n.t("screen.dispatchGroup.status.done")
         }
     }
 
     private func loadImage(urlString: String, index: Int, completion: @escaping () -> Void) {
         DispatchQueue.main.async { [weak self] in
-            self?.progressView.updateTask(id: index, progress: 0.3, status: "loading")
+            self?.progressView.updateTask(id: index, progress: 0.3, status: L10n.t("status.loading"))
         }
 
         guard let url = URL(string: urlString) else {
             DispatchQueue.main.async { [weak self] in
-                self?.progressView.updateTask(id: index, progress: 1, status: "failed")
+                self?.progressView.updateTask(id: index, progress: 1, status: L10n.t("status.failed"))
                 self?.imageViews[index].backgroundColor = .systemRed
             }
             completion()
@@ -97,14 +97,14 @@ final class DispatchGroupDemoVC: UIViewController {
         URLSession.shared.dataTask(with: url) { [weak self] data, _, _ in
             guard let self = self, let data = data, let image = UIImage(data: data) else {
                 DispatchQueue.main.async { [weak self] in
-                    self?.progressView.updateTask(id: index, progress: 1, status: "failed")
+                    self?.progressView.updateTask(id: index, progress: 1, status: L10n.t("status.failed"))
                     self?.imageViews[index].backgroundColor = .systemRed
                 }
                 completion()
                 return
             }
             DispatchQueue.main.async {
-                self.progressView.updateTask(id: index, progress: 1, status: "done")
+                self.progressView.updateTask(id: index, progress: 1, status: L10n.t("status.done"))
                 self.imageViews[index].image = image
                 self.imageViews[index].backgroundColor = .clear
             }

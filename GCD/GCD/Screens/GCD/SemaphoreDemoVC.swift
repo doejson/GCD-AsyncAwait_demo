@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class SemaphoreDemoVC: UIViewController {
+final class SemaphoreDemoVC: LocalizedViewController {
 
     private let progressView = DemoProgressView()
     private let slider = UISlider()
@@ -15,7 +15,7 @@ final class SemaphoreDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "DispatchSemaphore"
+        title = L10n.t("screen.semaphore.title")
         view.backgroundColor = .systemBackground
 
         progressView.taskCount = 8
@@ -26,11 +26,11 @@ final class SemaphoreDemoVC: UIViewController {
         slider.isContinuous = true
         slider.addTarget(self, action: #selector(sliderChanged), for: .valueChanged)
 
-        sliderLabel.text = "Max concurrent: 2"
-        runButton.setTitle("Запустить 8 задач", for: .normal)
+        sliderLabel.text = L10n.f("screen.semaphore.maxConcurrent", 2)
+        runButton.setTitle(L10n.t("screen.semaphore.runButton"), for: .normal)
         runButton.addTarget(self, action: #selector(runTasks), for: .touchUpInside)
 
-        activeLabel.text = "Активных: 0"
+        activeLabel.text = L10n.f("screen.semaphore.activeCount", 0)
         activeLabel.font = .monospacedSystemFont(ofSize: 14, weight: .medium)
 
         let sliderStack = UIStackView(arrangedSubviews: [sliderLabel, slider])
@@ -52,7 +52,7 @@ final class SemaphoreDemoVC: UIViewController {
 
     @objc private func sliderChanged() {
         let value = Int(slider.value)
-        sliderLabel.text = "Max concurrent: \(value)"
+        sliderLabel.text = L10n.f("screen.semaphore.maxConcurrent", value)
     }
 
     @objc private func runTasks() {
@@ -77,8 +77,8 @@ final class SemaphoreDemoVC: UIViewController {
                 lock.unlock()
 
                 DispatchQueue.main.async {
-                    self?.activeLabel.text = "Активных: \(current)"
-                    self?.progressView.updateTask(id: i, progress: 0.5, status: "running")
+                    self?.activeLabel.text = L10n.f("screen.semaphore.activeCount", current)
+                    self?.progressView.updateTask(id: i, progress: 0.5, status: L10n.t("status.running"))
                 }
 
                 Thread.sleep(forTimeInterval: Double.random(in: 0.5...1))
@@ -90,8 +90,8 @@ final class SemaphoreDemoVC: UIViewController {
                 semaphore.signal()
 
                 DispatchQueue.main.async {
-                    self?.activeLabel.text = "Активных: \(after)"
-                    self?.progressView.updateTask(id: i, progress: 1, status: "done")
+                    self?.activeLabel.text = L10n.f("screen.semaphore.activeCount", after)
+                    self?.progressView.updateTask(id: i, progress: 1, status: L10n.t("status.done"))
                 }
                 group.leave()
             }
@@ -99,7 +99,7 @@ final class SemaphoreDemoVC: UIViewController {
 
         group.notify(queue: .main) { [weak self] in
             self?.runButton.isEnabled = true
-            self?.activeLabel.text = "Активных: 0"
+            self?.activeLabel.text = L10n.f("screen.semaphore.activeCount", 0)
         }
     }
 }

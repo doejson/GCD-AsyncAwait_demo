@@ -1,0 +1,151 @@
+"menu.screenTitle" = "Multithreading in Swift";
+"menu.section.gcd" = "GCD";
+"menu.section.operationQueue" = "OperationQueue";
+"menu.section.asyncAwait" = "Async/Await";
+
+"menu.gcd.serialConcurrent.title" = "Serial vs Concurrent";
+"menu.gcd.serialConcurrent.subtitle" = "Execution order in serial and concurrent queues";
+"menu.gcd.syncAsync.title" = "sync vs async";
+"menu.gcd.syncAsync.subtitle" = "UI blocking with sync, responsiveness with async";
+"menu.gcd.dispatchGroup.title" = "DispatchGroup";
+"menu.gcd.dispatchGroup.subtitle" = "Wait for multiple asynchronous tasks to finish";
+"menu.gcd.semaphore.title" = "DispatchSemaphore";
+"menu.gcd.semaphore.subtitle" = "Limit the number of concurrent tasks";
+"menu.gcd.workItemCancel.title" = "WorkItem + Cancel";
+"menu.gcd.workItemCancel.subtitle" = "Cooperative cancellation with DispatchWorkItem";
+"menu.gcd.barrierCache.title" = "Barrier Cache";
+"menu.gcd.barrierCache.subtitle" = "Thread-safe writes with barrier in a concurrent queue";
+
+"menu.operation.dependencies.title" = "Dependencies Pipeline";
+"menu.operation.dependencies.subtitle" = "Download -> Decode -> Persist -> Update UI";
+"menu.operation.maxConcurrent.title" = "maxConcurrentOperationCount";
+"menu.operation.maxConcurrent.subtitle" = "Limit concurrent operations";
+"menu.operation.cancel.title" = "Operation Cancel";
+"menu.operation.cancel.subtitle" = "Bulk operation cancellation";
+
+"menu.async.taskAwait.title" = "Task + await";
+"menu.async.taskAwait.subtitle" = "Asynchronous loading without UI blocking";
+"menu.async.taskGroup.title" = "TaskGroup";
+"menu.async.taskGroup.subtitle" = "Parallel loading of multiple tasks";
+"menu.async.actors.title" = "Actors";
+"menu.async.actors.subtitle" = "State isolation with actor";
+"menu.async.continuations.title" = "Continuations";
+"menu.async.continuations.subtitle" = "Bridge callback API to async";
+
+"common.taskStatus" = "Task %d: %@";
+"common.allTasksCompleted" = "All tasks completed";
+"common.cancel" = "Cancel";
+"common.languageSwitcher.button" = "🌐 %@";
+"common.languageSwitcher.title" = "App Language";
+"common.languageSwitcher.accessibility" = "Change language. Current: %@";
+
+"languagePicker.title" = "Choose Language";
+"languagePicker.header" = "Language";
+
+"status.waiting" = "waiting";
+"status.running" = "running";
+"status.done" = "done";
+"status.loading" = "loading";
+"status.failed" = "failed";
+"status.cancelled" = "cancelled";
+
+"screen.serialConcurrent.title" = "Serial vs Concurrent";
+"screen.serialConcurrent.serialButton" = "Serial Queue";
+"screen.serialConcurrent.concurrentButton" = "Concurrent Queue";
+"screen.serialConcurrent.log.serialStart" = "Serial: tasks execute strictly in order";
+"screen.serialConcurrent.log.concurrentStart" = "Concurrent: tasks are interleaved";
+
+"screen.syncAsync.title" = "sync vs async";
+"screen.syncAsync.status.idle" = "UI responsive: -";
+"screen.syncAsync.status.blocked" = "UI responsive: NO (blocked)";
+"screen.syncAsync.status.ready" = "UI responsive: YES";
+"screen.syncAsync.status.done" = "Done! UI responsive: YES";
+"screen.syncAsync.syncButton" = "sync (blocks UI)";
+"screen.syncAsync.asyncButton" = "async (UI responsive)";
+"screen.syncAsync.deadlockButton" = "Deadlock (sync on main)";
+"screen.syncAsync.content" = "Scroll down during the demo.\n\nWith sync: UI is blocked - scrolling does not work for 2-3 seconds.\n\nWith async: UI is responsive - you can scroll while loading.\n\nLine 5. More text for scrolling.\nLine 6. Continue.\nLine 7. Long content.\nLine 8. To make scrolling visible.";
+"screen.syncAsync.deadlockAlert.title" = "Warning";
+"screen.syncAsync.deadlockAlert.message" = "The app will freeze. DispatchQueue.main.sync from the main thread causes a deadlock. Restart the app after the demo.";
+"screen.syncAsync.deadlockAlert.run" = "Run deadlock";
+"screen.syncAsync.deadlockAlert.unreachable" = "This will never execute";
+
+"screen.dispatchGroup.title" = "DispatchGroup";
+"screen.dispatchGroup.loadButton" = "Load 4 images";
+"screen.dispatchGroup.status.idle" = "Tap to load";
+"screen.dispatchGroup.status.loading" = "Loading...";
+"screen.dispatchGroup.status.done" = "All loaded!";
+
+"screen.semaphore.title" = "DispatchSemaphore";
+"screen.semaphore.maxConcurrent" = "Max concurrent: %d";
+"screen.semaphore.runButton" = "Run 8 tasks";
+"screen.semaphore.activeCount" = "Active: %d";
+
+"screen.workItemCancel.title" = "WorkItem + Cancel";
+"screen.workItemCancel.status.idle" = "Tap Start";
+"screen.workItemCancel.status.running" = "Running...";
+"screen.workItemCancel.status.done" = "Completed";
+"screen.workItemCancel.status.cancelledAt" = "Cancelled at %d%%";
+"screen.workItemCancel.startButton" = "Start";
+"screen.workItemCancel.cancelButton" = "Cancel";
+
+"screen.barrierCache.title" = "Barrier Cache";
+"screen.barrierCache.readButton" = "Read (once)";
+"screen.barrierCache.writeButton" = "Write";
+"screen.barrierCache.concurrentReadButton" = "Many concurrent readers";
+"screen.barrierCache.log.read" = "Read: %@ = %@";
+"screen.barrierCache.log.write" = "Write: key = %@ (barrier - exclusive)";
+"screen.barrierCache.log.concurrentStart" = "Starting 5 concurrent reads...";
+"screen.barrierCache.log.readNumbered" = "Read %d: %@";
+
+"screen.dependencies.title" = "Dependencies Pipeline";
+"screen.dependencies.runButton" = "Run pipeline";
+"screen.dependencies.step.download" = "Download";
+"screen.dependencies.step.decode" = "Decode";
+"screen.dependencies.step.persist" = "Persist";
+"screen.dependencies.step.updateUI" = "Update UI";
+"screen.dependencies.step.status" = "%@: %@";
+
+"screen.maxConcurrent.title" = "maxConcurrentOperationCount";
+"screen.maxConcurrent.label" = "maxConcurrent: %d";
+"screen.maxConcurrent.runButton" = "Run 12 operations";
+"screen.maxConcurrent.activeCount" = "In progress: %d";
+
+"screen.operationCancel.title" = "Operation Cancel";
+"screen.operationCancel.runButton" = "Run 10 operations";
+"screen.operationCancel.cancelButton" = "Cancel all";
+"screen.operationCancel.status.idle" = "Tap to start";
+"screen.operationCancel.status.running" = "Running...";
+"screen.operationCancel.status.finished" = "Completed or cancelled";
+"screen.operationCancel.status.cancelSent" = "Cancellation sent...";
+
+"screen.taskAwait.title" = "Task + await";
+"screen.taskAwait.explanation" = "Task { } starts async work.\nawait is a suspension point, the thread is not blocked.\nCheck: scroll while loading.";
+"screen.taskAwait.status.idle" = "Tap Load";
+"screen.taskAwait.status.loading" = "Loading... (scroll - UI stays responsive)";
+"screen.taskAwait.status.done" = "Done! await suspended without blocking";
+"screen.taskAwait.step.idle" = "-";
+"screen.taskAwait.step.progress" = "Step %d/10";
+"screen.taskAwait.step.progressWithAwait" = "Step %d/10 - await Task.sleep(0.3s)";
+"screen.taskAwait.step.done" = "Done";
+"screen.taskAwait.loadButton" = "Load data (3 sec)";
+"screen.taskAwait.scrollHint" = "Scroll here downwards. While loading is in progress, UI should remain responsive. Line 2. Line 3. Line 4. Line 5. Line 6.";
+
+"screen.taskGroup.title" = "TaskGroup";
+"screen.taskGroup.loadButton" = "Parallel load of 5 URLs";
+"screen.taskGroup.status.idle" = "Tap to load";
+"screen.taskGroup.status.loading" = "Loading in parallel...";
+"screen.taskGroup.status.done" = "All loaded!";
+
+"screen.actors.title" = "Actors";
+"screen.actors.value" = "Value: %d";
+"screen.actors.incrementButton" = "Increment";
+"screen.actors.readButton" = "Read";
+"screen.actors.log.increment" = "Increment -> %d";
+"screen.actors.log.read" = "Read -> %d";
+
+"screen.continuations.title" = "Continuations";
+"screen.continuations.status" = "Legacy API -> async via withCheckedContinuation";
+"screen.continuations.loadButton" = "Legacy API -> async";
+"screen.continuations.log.callLegacy" = "Calling legacy API (callback-based)...";
+"screen.continuations.log.result" = "Result: %@";
+"screen.continuations.legacyData" = "Data from legacy API";

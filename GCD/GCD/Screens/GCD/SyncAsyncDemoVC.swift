@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class SyncAsyncDemoVC: UIViewController {
+final class SyncAsyncDemoVC: LocalizedViewController {
 
     private let statusLabel = UILabel()
     private let syncButton = UIButton(type: .system)
@@ -16,35 +16,24 @@ final class SyncAsyncDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "sync vs async"
+        title = L10n.t("screen.syncAsync.title")
         view.backgroundColor = .systemBackground
 
-        statusLabel.text = "UI responsive: —"
+        statusLabel.text = L10n.t("screen.syncAsync.status.idle")
         statusLabel.font = .monospacedSystemFont(ofSize: 16, weight: .medium)
         statusLabel.textAlignment = .center
 
-        syncButton.setTitle("sync (блокирует UI)", for: .normal)
+        syncButton.setTitle(L10n.t("screen.syncAsync.syncButton"), for: .normal)
         syncButton.addTarget(self, action: #selector(runSync), for: .touchUpInside)
 
-        asyncButton.setTitle("async (UI отзывчив)", for: .normal)
+        asyncButton.setTitle(L10n.t("screen.syncAsync.asyncButton"), for: .normal)
         asyncButton.addTarget(self, action: #selector(runAsync), for: .touchUpInside)
 
-        deadlockButton.setTitle("Deadlock (sync на main)", for: .normal)
+        deadlockButton.setTitle(L10n.t("screen.syncAsync.deadlockButton"), for: .normal)
         deadlockButton.setTitleColor(.systemRed, for: .normal)
         deadlockButton.addTarget(self, action: #selector(runDeadlock), for: .touchUpInside)
 
-        contentLabel.text = """
-        Скролльте вниз во время демо.
-
-        При sync: UI заблокирован — скролл не работает 2–3 секунды.
-
-        При async: UI отзывчив — можно скроллить пока идёт загрузка.
-
-        Строка 5. Ещё текст для прокрутки.
-        Строка 6. Продолжаем.
-        Строка 7. Длинный контент.
-        Строка 8. Чтобы скролл был заметен.
-        """
+        contentLabel.text = L10n.t("screen.syncAsync.content")
         contentLabel.numberOfLines = 0
         contentLabel.textAlignment = .center
 
@@ -78,7 +67,7 @@ final class SyncAsyncDemoVC: UIViewController {
     }
 
     @objc private func runSync() {
-        statusLabel.text = "UI responsive: NO (блокирован)"
+        statusLabel.text = L10n.t("screen.syncAsync.status.blocked")
         syncButton.isEnabled = false
         asyncButton.isEnabled = false
 
@@ -86,20 +75,20 @@ final class SyncAsyncDemoVC: UIViewController {
             Thread.sleep(forTimeInterval: 2.5)
         }
 
-        statusLabel.text = "UI responsive: YES"
+        statusLabel.text = L10n.t("screen.syncAsync.status.ready")
         syncButton.isEnabled = true
         asyncButton.isEnabled = true
     }
 
     @objc private func runAsync() {
-        statusLabel.text = "UI responsive: YES"
+        statusLabel.text = L10n.t("screen.syncAsync.status.ready")
         syncButton.isEnabled = false
         asyncButton.isEnabled = false
 
         DispatchQueue.global().async { [weak self] in
             Thread.sleep(forTimeInterval: 2.5)
             DispatchQueue.main.async {
-                self?.statusLabel.text = "Готово! UI responsive: YES"
+                self?.statusLabel.text = L10n.t("screen.syncAsync.status.done")
                 self?.syncButton.isEnabled = true
                 self?.asyncButton.isEnabled = true
             }
@@ -108,14 +97,14 @@ final class SyncAsyncDemoVC: UIViewController {
 
     @objc private func runDeadlock() {
         let alert = UIAlertController(
-            title: "Внимание",
-            message: "Приложение зависнет. DispatchQueue.main.sync из main thread = deadlock. Перезапустите приложение после демо.",
+            title: L10n.t("screen.syncAsync.deadlockAlert.title"),
+            message: L10n.t("screen.syncAsync.deadlockAlert.message"),
             preferredStyle: .alert
         )
-        alert.addAction(UIAlertAction(title: "Отмена", style: .cancel))
-        alert.addAction(UIAlertAction(title: "Запустить deadlock", style: .destructive) { [weak self] _ in
+        alert.addAction(UIAlertAction(title: L10n.t("common.cancel"), style: .cancel))
+        alert.addAction(UIAlertAction(title: L10n.t("screen.syncAsync.deadlockAlert.run"), style: .destructive) { [weak self] _ in
             DispatchQueue.main.sync {
-                self?.statusLabel.text = "Сюда не дойдём"
+                self?.statusLabel.text = L10n.t("screen.syncAsync.deadlockAlert.unreachable")
             }
         })
         present(alert, animated: true)

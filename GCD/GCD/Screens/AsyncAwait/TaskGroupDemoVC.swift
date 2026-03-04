@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class TaskGroupDemoVC: UIViewController {
+final class TaskGroupDemoVC: LocalizedViewController {
 
     private let progressView = DemoProgressView()
     private let loadButton = UIButton(type: .system)
@@ -13,15 +13,15 @@ final class TaskGroupDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "TaskGroup"
+        title = L10n.t("screen.taskGroup.title")
         view.backgroundColor = .systemBackground
 
         progressView.taskCount = 5
 
-        loadButton.setTitle("Параллельная загрузка 5 URL", for: .normal)
+        loadButton.setTitle(L10n.t("screen.taskGroup.loadButton"), for: .normal)
         loadButton.addTarget(self, action: #selector(loadImages), for: .touchUpInside)
 
-        statusLabel.text = "Нажмите для загрузки"
+        statusLabel.text = L10n.t("screen.taskGroup.status.idle")
         statusLabel.textAlignment = .center
 
         let stack = UIStackView(arrangedSubviews: [progressView, statusLabel, loadButton])
@@ -40,7 +40,7 @@ final class TaskGroupDemoVC: UIViewController {
     @objc private func loadImages() {
         progressView.reset()
         loadButton.isEnabled = false
-        statusLabel.text = "Загрузка параллельно..."
+        statusLabel.text = L10n.t("screen.taskGroup.status.loading")
 
         let urls = (1...5).map { "https://picsum.photos/100/100?random=\($0)" }
 
@@ -54,18 +54,18 @@ final class TaskGroupDemoVC: UIViewController {
                 }
                 for await (index, success) in group {
                     await MainActor.run {
-                        self.progressView.updateTask(id: index, progress: 1, status: success ? "done" : "failed")
+                        self.progressView.updateTask(id: index, progress: 1, status: success ? L10n.t("status.done") : L10n.t("status.failed"))
                     }
                 }
             }
-            statusLabel.text = "Все загружены!"
+            statusLabel.text = L10n.t("screen.taskGroup.status.done")
             loadButton.isEnabled = true
         }
     }
 
     private func fetchImage(urlString: String, index: Int) async -> Bool {
         await MainActor.run {
-            progressView.updateTask(id: index, progress: 0.3, status: "loading")
+            progressView.updateTask(id: index, progress: 0.3, status: L10n.t("status.loading"))
         }
         try? await Task.sleep(nanoseconds: UInt64.random(in: 200_000_000...800_000_000))
         guard let url = URL(string: urlString) else { return false }

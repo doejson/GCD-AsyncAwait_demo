@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class BarrierCacheDemoVC: UIViewController {
+final class BarrierCacheDemoVC: LocalizedViewController {
 
     private let logView = LogTextView()
     private let readButton = UIButton(type: .system)
@@ -18,16 +18,16 @@ final class BarrierCacheDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Barrier Cache"
+        title = L10n.t("screen.barrierCache.title")
         view.backgroundColor = .systemBackground
 
-        readButton.setTitle("Читать (1 раз)", for: .normal)
+        readButton.setTitle(L10n.t("screen.barrierCache.readButton"), for: .normal)
         readButton.addTarget(self, action: #selector(doRead), for: .touchUpInside)
 
-        writeButton.setTitle("Писать", for: .normal)
+        writeButton.setTitle(L10n.t("screen.barrierCache.writeButton"), for: .normal)
         writeButton.addTarget(self, action: #selector(doWrite), for: .touchUpInside)
 
-        concurrentReadButton.setTitle("Много читателей параллельно", for: .normal)
+        concurrentReadButton.setTitle(L10n.t("screen.barrierCache.concurrentReadButton"), for: .normal)
         concurrentReadButton.addTarget(self, action: #selector(doConcurrentReads), for: .touchUpInside)
 
         let buttonsStack = UIStackView(arrangedSubviews: [readButton, writeButton, concurrentReadButton])
@@ -54,7 +54,7 @@ final class BarrierCacheDemoVC: UIViewController {
             let key = "key"
             let value = self?.cache[key] ?? "nil"
             DispatchQueue.main.async {
-                self?.logView.append("Read: \(key) = \(value)")
+                self?.logView.append(L10n.f("screen.barrierCache.log.read", key, value))
             }
         }
     }
@@ -66,19 +66,19 @@ final class BarrierCacheDemoVC: UIViewController {
             let value = "value_\(self.writeCount)"
             self.cache["key"] = value
             DispatchQueue.main.async {
-                self.logView.append("Write: key = \(value) (barrier — эксклюзивно)")
+                self.logView.append(L10n.f("screen.barrierCache.log.write", value))
             }
         }
     }
 
     @objc private func doConcurrentReads() {
-        logView.append("Запуск 5 параллельных чтений...")
+        logView.append(L10n.t("screen.barrierCache.log.concurrentStart"))
         for i in 0..<5 {
             cacheQueue.async { [weak self] in
                 let key = "key"
                 let value = self?.cache[key] ?? "nil"
                 DispatchQueue.main.async {
-                    self?.logView.append("Read \(i+1): \(value)")
+                    self?.logView.append(L10n.f("screen.barrierCache.log.readNumbered", i + 1, value))
                 }
             }
         }

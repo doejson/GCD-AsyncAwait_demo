@@ -5,7 +5,7 @@
 
 import UIKit
 
-final class WorkItemCancelDemoVC: UIViewController {
+final class WorkItemCancelDemoVC: LocalizedViewController {
 
     private let progressView = UIProgressView(progressViewStyle: .bar)
     private let statusLabel = UILabel()
@@ -17,16 +17,16 @@ final class WorkItemCancelDemoVC: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "WorkItem + Cancel"
+        title = L10n.t("screen.workItemCancel.title")
         view.backgroundColor = .systemBackground
 
-        statusLabel.text = "Нажмите Запустить"
+        statusLabel.text = L10n.t("screen.workItemCancel.status.idle")
         statusLabel.textAlignment = .center
 
-        startButton.setTitle("Запустить", for: .normal)
+        startButton.setTitle(L10n.t("screen.workItemCancel.startButton"), for: .normal)
         startButton.addTarget(self, action: #selector(startTask), for: .touchUpInside)
 
-        cancelButton.setTitle("Отменить", for: .normal)
+        cancelButton.setTitle(L10n.t("screen.workItemCancel.cancelButton"), for: .normal)
         cancelButton.isEnabled = false
         cancelButton.addTarget(self, action: #selector(cancelTask), for: .touchUpInside)
 
@@ -50,7 +50,7 @@ final class WorkItemCancelDemoVC: UIViewController {
 
     @objc private func startTask() {
         progressView.progress = 0
-        statusLabel.text = "Выполняется..."
+        statusLabel.text = L10n.t("screen.workItemCancel.status.running")
         startButton.isEnabled = false
         cancelButton.isEnabled = true
 
@@ -59,7 +59,7 @@ final class WorkItemCancelDemoVC: UIViewController {
             for i in 1...100 {
                 if self.workItem?.isCancelled == true {
                     DispatchQueue.main.async {
-                        self.statusLabel.text = "Отменено на \(i)%"
+                        self.statusLabel.text = L10n.f("screen.workItemCancel.status.cancelledAt", i)
                         self.startButton.isEnabled = true
                         self.cancelButton.isEnabled = false
                     }
@@ -72,7 +72,7 @@ final class WorkItemCancelDemoVC: UIViewController {
                 }
             }
             DispatchQueue.main.async {
-                self.statusLabel.text = "Завершено"
+                self.statusLabel.text = L10n.t("screen.workItemCancel.status.done")
                 self.startButton.isEnabled = true
                 self.cancelButton.isEnabled = false
             }

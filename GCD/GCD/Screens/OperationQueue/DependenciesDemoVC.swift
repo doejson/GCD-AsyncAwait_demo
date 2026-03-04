@@ -5,22 +5,27 @@
 
 import UIKit
 
-final class DependenciesDemoVC: UIViewController {
+final class DependenciesDemoVC: LocalizedViewController {
 
     private let stepLabels: [UILabel] = (0..<4).map { _ in UILabel() }
-    private let stepNames = ["Download", "Decode", "Persist", "Update UI"]
+    private let stepNames = [
+        "screen.dependencies.step.download",
+        "screen.dependencies.step.decode",
+        "screen.dependencies.step.persist",
+        "screen.dependencies.step.updateUI"
+    ]
     private let runButton = UIButton(type: .system)
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        title = "Dependencies Pipeline"
+        title = L10n.t("screen.dependencies.title")
         view.backgroundColor = .systemBackground
 
-        runButton.setTitle("Запустить pipeline", for: .normal)
+        runButton.setTitle(L10n.t("screen.dependencies.runButton"), for: .normal)
         runButton.addTarget(self, action: #selector(runPipeline), for: .touchUpInside)
 
         let stepsStack = UIStackView(arrangedSubviews: stepLabels.enumerated().map { i, label in
-            label.text = "\(stepNames[i]): waiting"
+            label.text = L10n.f("screen.dependencies.step.status", L10n.t(stepNames[i]), L10n.t("status.waiting"))
             label.font = .monospacedSystemFont(ofSize: 14, weight: .regular)
             return label
         })
@@ -42,37 +47,37 @@ final class DependenciesDemoVC: UIViewController {
 
     @objc private func runPipeline() {
         for (i, label) in stepLabels.enumerated() {
-            label.text = "\(stepNames[i]): waiting"
+            label.text = L10n.f("screen.dependencies.step.status", L10n.t(stepNames[i]), L10n.t("status.waiting"))
         }
         runButton.isEnabled = false
 
         let queue = OperationQueue()
 
         let downloadOp = BlockOperation { [weak self] in
-            DispatchQueue.main.async { self?.stepLabels[0].text = "Download: running" }
+            DispatchQueue.main.async { self?.stepLabels[0].text = L10n.f("screen.dependencies.step.status", L10n.t(self?.stepNames[0] ?? ""), L10n.t("status.running")) }
             Thread.sleep(forTimeInterval: 1)
-            DispatchQueue.main.async { self?.stepLabels[0].text = "Download: done" }
+            DispatchQueue.main.async { self?.stepLabels[0].text = L10n.f("screen.dependencies.step.status", L10n.t(self?.stepNames[0] ?? ""), L10n.t("status.done")) }
         }
 
         let decodeOp = BlockOperation { [weak self] in
-            DispatchQueue.main.async { self?.stepLabels[1].text = "Decode: running" }
+            DispatchQueue.main.async { self?.stepLabels[1].text = L10n.f("screen.dependencies.step.status", L10n.t(self?.stepNames[1] ?? ""), L10n.t("status.running")) }
             Thread.sleep(forTimeInterval: 0.8)
-            DispatchQueue.main.async { self?.stepLabels[1].text = "Decode: done" }
+            DispatchQueue.main.async { self?.stepLabels[1].text = L10n.f("screen.dependencies.step.status", L10n.t(self?.stepNames[1] ?? ""), L10n.t("status.done")) }
         }
         decodeOp.addDependency(downloadOp)
 
         let persistOp = BlockOperation { [weak self] in
-            DispatchQueue.main.async { self?.stepLabels[2].text = "Persist: running" }
+            DispatchQueue.main.async { self?.stepLabels[2].text = L10n.f("screen.dependencies.step.status", L10n.t(self?.stepNames[2] ?? ""), L10n.t("status.running")) }
             Thread.sleep(forTimeInterval: 0.6)
-            DispatchQueue.main.async { self?.stepLabels[2].text = "Persist: done" }
+            DispatchQueue.main.async { self?.stepLabels[2].text = L10n.f("screen.dependencies.step.status", L10n.t(self?.stepNames[2] ?? ""), L10n.t("status.done")) }
         }
         persistOp.addDependency(decodeOp)
 
         let updateUIOp = BlockOperation { [weak self] in
-            DispatchQueue.main.async { self?.stepLabels[3].text = "Update UI: running" }
+            DispatchQueue.main.async { self?.stepLabels[3].text = L10n.f("screen.dependencies.step.status", L10n.t(self?.stepNames[3] ?? ""), L10n.t("status.running")) }
             Thread.sleep(forTimeInterval: 0.3)
             DispatchQueue.main.async {
-                self?.stepLabels[3].text = "Update UI: done"
+                self?.stepLabels[3].text = L10n.f("screen.dependencies.step.status", L10n.t(self?.stepNames[3] ?? ""), L10n.t("status.done"))
                 self?.runButton.isEnabled = true
             }
         }
